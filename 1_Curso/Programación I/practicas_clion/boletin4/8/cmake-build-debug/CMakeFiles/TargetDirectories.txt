@@ -1,0 +1,3 @@
+C:/Users/Propietario/boletin4/8/cmake-build-debug/CMakeFiles/8.dir
+C:/Users/Propietario/boletin4/8/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Propietario/boletin4/8/cmake-build-debug/CMakeFiles/rebuild_cache.dir

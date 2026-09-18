@@ -1,0 +1,15 @@
+cat << 'EOF' > .gitignore
+# Carpetas y archivos temporales de Visual Studio
+.vs/
+*.ipch
+*.pch
+*.obj
+*.exe
+*.sdf
+*.opensdf
+*.db
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+EOF

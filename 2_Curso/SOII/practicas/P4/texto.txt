@@ -1,0 +1,4 @@
+Esta é unha proba do produtor-consumidor.
+Cada carácter deste ficheiro será enviado mediante colas POSIX.
+Se todo funciona ben, o ficheiro de saída debe ser exactamente igual ca este.
+

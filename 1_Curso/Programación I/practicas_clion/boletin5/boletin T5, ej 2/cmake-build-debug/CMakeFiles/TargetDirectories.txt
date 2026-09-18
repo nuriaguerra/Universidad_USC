@@ -1,0 +1,3 @@
+C:/Users/Propietario/CLionProjects/boletin T5, ej 2/cmake-build-debug/CMakeFiles/boletin_T5__ej_2.dir
+C:/Users/Propietario/CLionProjects/boletin T5, ej 2/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Propietario/CLionProjects/boletin T5, ej 2/cmake-build-debug/CMakeFiles/rebuild_cache.dir

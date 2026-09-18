@@ -1,0 +1,10 @@
+Ejercicio 3 de progra
+
+Métodos de ordenación (quicksort y inserción) ¿suma de pares?
+· Tamaños para el crecimiento (non muy pequeño para que no se vea unicamente ruido, sino que hay que llevarlo al estrés)
+· Analisis escritos por otros y valoración de los mismos, con una rúbrica objetiva. Se espera que sea riguroso y se evaluará el nivel de buen corrector que es cada uno. Ese momento ocurrirá cuando todos los informes hayan sido entregados.
+
+Se espera que el trabajo no tenga errores ortográficos
+
+Entrega para el jueves 8 mayo
+Tres notas: Propio test, test de complejidad computacional, participacion de evaluación de los informes

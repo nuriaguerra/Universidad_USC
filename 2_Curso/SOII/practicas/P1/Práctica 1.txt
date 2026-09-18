@@ -1,0 +1,67 @@
+Práctica 1
+
+
+	cat /etc/services
+Este comando sirve para mostrar el contenido
+
+	cat /etc/services > ~/services_copia
+	cat /etc/services > $HOME/services_copia
+Ambos comandos hacen lo mismo y sirven para redireccionar el contenido de la parte izquierda en el archivo que se va a crear de la parte derecha si no existe. Si existe se sobreescribe
+
+	ls -l ~/services_copia
+Comando que compueba si existe
+
+	cat /etc/services >> ~/services_copia
+	cat /etc/services >> $HOME/services_copia
+Ambos comandos hacen lo mismo y sirven para añadir el contenido al final, de modo que el fichero tiene el contenido dos veces.
+
+	wc -l /etc/services
+	wc -l ~/services_copia
+Se ejecutan ambos comandos para verificar que el numero de lineas de services_copia es el doble despues de usar >>.
+
+	sort -u ~/services_copia > /tmp/services_original
+sort ordena y -u elimina duplicados
+
+	lineas_original=$(wc -l < ~/services_copia)
+	lineas_final=$(wc -l < /tmp/services_original)
+	echo "Se eliminaron $((lineas_original - lineas_final)) líneas."
+Calcular lineas eliminadas, lineas_original es una variable donde guardas el comando de la derecha
+
+	diff /tmp/services_original <(sort /etc/services)
+	
+	sort /etc/services > /tmp/test
+	diff /tmp/services_original /tmp/test
+Ambas dos permiten verificar que es igual a /tmp/test, compara ficheros
+
+
+
+
+
+	nano mi_script.sh
+Crear el script en bash
+
+	#!/bin/bash
+primera linea del script
+
+	chmod +x mi_script.sh
+Dar permisos de ejecucion
+
+	./mi_script.sh
+Para ejecutarlo
+
+
+
+	date
+Muestra la fecha actual
+
+	date +%s
+Muestra la fecha en segundos desde 1 enero 1970
+
+	date -d "10/10/2000" +%s
+Convertir la fecha en segundos
+
+
+Uso de la Shell Parameter Expansion
+${var#patron}	elimina el patron mas corto desde el inicio
+${var%%patron}	elimina el patron mas largo desde el final
+${var##patron}	elimina el patron mas largo desde el inicio

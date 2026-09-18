@@ -1,0 +1,3 @@
+﻿  SistemaSolar.cpp
+C:\Users\Hp\OneDrive - Universidade de Santiago de Compostela\Documentos\2º\Computación Gráfica\SistemaSolar\SistemaSolar\SistemaSolar.cpp(392,5): warning C4305: 'inicializando': truncamiento de 'double' a 'float'
+  SistemaSolar.vcxproj -> C:\Users\Hp\OneDrive - Universidade de Santiago de Compostela\Documentos\2º\Computación Gráfica\SistemaSolar\Debug\SistemaSolar.exe

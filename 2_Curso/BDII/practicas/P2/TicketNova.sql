@@ -1,0 +1,300 @@
+DROP TABLE IF EXISTS Tener_Merch CASCADE;
+DROP TABLE IF EXISTS Rol CASCADE;
+DROP TABLE IF EXISTS Rol_Usuario CASCADE;
+DROP TABLE IF EXISTS Permiso;
+DROP TABLE IF EXISTS Comprar_Merch CASCADE;
+DROP TABLE IF EXISTS Merchandising CASCADE;
+DROP TABLE IF EXISTS Inscribirse CASCADE;
+DROP TABLE IF EXISTS Lista_Espera CASCADE;
+DROP TABLE IF EXISTS Permisos_Administrador CASCADE;
+DROP TABLE IF EXISTS Administrar CASCADE;
+DROP TABLE IF EXISTS Actuar CASCADE;
+DROP TABLE IF EXISTS Pertenecer CASCADE;
+DROP TABLE IF EXISTS Categoria CASCADE;
+DROP TABLE IF EXISTS Patrocinar CASCADE;
+DROP TABLE IF EXISTS Patrocinador CASCADE;
+DROP TABLE IF EXISTS Comprar_Entrada CASCADE;
+DROP TABLE IF EXISTS Entrada CASCADE;
+DROP TABLE IF EXISTS Realizar_en CASCADE;
+DROP TABLE IF EXISTS Edicion CASCADE;
+DROP TABLE IF EXISTS Evento CASCADE;
+DROP TABLE IF EXISTS Local CASCADE;
+DROP TABLE IF EXISTS ValoracionApp CASCADE;
+DROP TABLE IF EXISTS Genero_Artista CASCADE;
+DROP TABLE IF EXISTS Administrador CASCADE;
+DROP TABLE IF EXISTS Cliente CASCADE;
+DROP TABLE IF EXISTS Artista CASCADE;
+DROP TABLE IF EXISTS Telefono CASCADE;
+DROP TABLE IF EXISTS Usuario CASCADE;
+
+
+CREATE TABLE Usuario (
+    NIF VARCHAR(9)   NOT NULL DEFAULT '00000000A',
+    nombre VARCHAR(50)  NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    correo VARCHAR(100) NOT NULL,
+    contrasena VARCHAR(255) NOT NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE, -- cuando alguien se registra por defecto se activa. si se quiere eliminar la cuenta, se pone activo a false
+    CONSTRAINT PK_USUARIO PRIMARY KEY (NIF),
+    CONSTRAINT CK_USUARIO_correo UNIQUE (correo)
+);
+
+CREATE TABLE Telefono (
+    NIF_Usuario VARCHAR(9)  NOT NULL,
+    telefono VARCHAR(15) NOT NULL,
+    CONSTRAINT PK_TELEFONO PRIMARY KEY (NIF_Usuario, telefono),
+    CONSTRAINT FK_TELEFONO_USUARIO
+        FOREIGN KEY (NIF_Usuario) REFERENCES Usuario(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Artista (
+    NIF VARCHAR(9) NOT NULL,
+    nombre_artistico VARCHAR(100) NOT NULL,
+    CONSTRAINT PK_ARTISTA PRIMARY KEY (NIF),
+    CONSTRAINT FK_ARTISTA_USUARIO
+        FOREIGN KEY (NIF) REFERENCES Usuario(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Genero_Artista (
+    NIF_Artista VARCHAR(9) NOT NULL,
+    genero VARCHAR(50)  NOT NULL,
+    CONSTRAINT PK_GENERO_ARTISTA PRIMARY KEY (NIF_Artista, genero),
+    CONSTRAINT FK_GENERO_ARTISTA
+        FOREIGN KEY (NIF_Artista) REFERENCES Artista(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Cliente (
+    NIF VARCHAR(9) NOT NULL,
+    puntos_fidelidad INT NOT NULL DEFAULT 0,
+    CONSTRAINT PK_CLIENTE PRIMARY KEY (NIF),
+    CONSTRAINT FK_CLIENTE_USUARIO
+        FOREIGN KEY (NIF) REFERENCES Usuario(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Administrador (
+    NIF VARCHAR(9)  NOT NULL,
+    cod_admin VARCHAR(20) NOT NULL,
+    CONSTRAINT PK_ADMINISTRADOR PRIMARY KEY (NIF),
+    CONSTRAINT FK_ADMINISTRADOR_USUARIO
+        FOREIGN KEY (NIF) REFERENCES Usuario(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE ValoracionApp (
+    id_Valoracion SERIAL NOT NULL,
+    NIF_Usuario   VARCHAR(9),
+    fecha DATE NOT NULL,
+    comentario TEXT,
+    calificacion SMALLINT NOT NULL CHECK (calificacion BETWEEN 1 AND 5),
+    CONSTRAINT PK_VALORACION PRIMARY KEY (id_Valoracion),
+    CONSTRAINT FK_VALORACION_USUARIO
+        FOREIGN KEY (NIF_Usuario) REFERENCES Usuario(NIF)
+        ON DELETE SET NULL ON UPDATE CASCADE
+);
+
+CREATE TABLE Local (
+    id SERIAL NOT NULL,
+    nombre    VARCHAR(150) NOT NULL,
+    direccion VARCHAR(200) NOT NULL,
+    telefono  VARCHAR(15),
+    capacidad INT NOT NULL CHECK (capacidad > 0),
+    CONSTRAINT PK_LOCAL PRIMARY KEY (id)
+);
+
+CREATE TABLE Evento (
+    id SERIAL NOT NULL,
+    nombre VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    CONSTRAINT PK_EVENTO PRIMARY KEY (id)
+);
+
+CREATE TABLE Edicion (
+    id_evento INT  NOT NULL,
+    fecha DATE NOT NULL,
+    aforo INT  NOT NULL CHECK (aforo > 0),
+    CONSTRAINT PK_EDICION PRIMARY KEY (id_evento, fecha),
+    CONSTRAINT FK_EDICION_EVENTO
+        FOREIGN KEY (id_evento) REFERENCES Evento(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Realizar_en (
+    id_local  INT  NOT NULL,
+    id_evento INT  NOT NULL,
+    fecha_edicion DATE NOT NULL,
+    CONSTRAINT PK_REALIZAREN PRIMARY KEY (id_local, id_evento, fecha_edicion),
+    CONSTRAINT FK_REALIZAREN_LOCAL
+        FOREIGN KEY (id_local) REFERENCES Local(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_REALIZAREN_EDICION
+        FOREIGN KEY (id_evento, fecha_edicion) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Entrada (
+    id SERIAL NOT NULL,
+    precio DECIMAL(8,2)  NOT NULL CHECK (precio >= 0),
+    tipo   VARCHAR(50)   NOT NULL,
+    CONSTRAINT PK_ENTRADA PRIMARY KEY (id)
+);
+
+CREATE TABLE Comprar_Entrada (
+    idCompra SERIAL NOT NULL,
+    id_entrada INT NOT NULL,
+    id_evento INT NOT NULL,
+    fecha_edicion DATE NOT NULL,
+    NIF_cliente VARCHAR(9) NOT NULL,
+    fechaCompra DATE NOT NULL DEFAULT (CURRENT_DATE),
+    CONSTRAINT PK_COMPRAR_ENTRADA
+        PRIMARY KEY (idCompra, id_entrada, id_evento, fecha_edicion, NIF_cliente),
+    CONSTRAINT FK_CE_ENTRADA
+        FOREIGN KEY (id_entrada) REFERENCES Entrada(id)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_CE_EDICION
+        FOREIGN KEY (id_evento, fecha_edicion) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_CE_CLIENTE
+        FOREIGN KEY (NIF_cliente) REFERENCES Cliente(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Patrocinador (
+    cif_empresa VARCHAR(9) NOT NULL,
+    nombre_empresa VARCHAR(150) NOT NULL,
+    CONSTRAINT PK_PATROCINADOR PRIMARY KEY (cif_empresa)
+);
+
+CREATE TABLE Patrocinar (
+    cif_empresaPatrocinador VARCHAR(9) NOT NULL,
+    id_evento INT NOT NULL,
+    fecha DATE NOT NULL,
+    importe DECIMAL(12,2) NOT NULL CHECK (importe >= 0),
+    CONSTRAINT PK_PATROCINAR PRIMARY KEY (cif_empresaPatrocinador, id_evento, fecha),
+    CONSTRAINT FK_PATROCINAR_PATROCINADOR
+        FOREIGN KEY (cif_empresaPatrocinador) REFERENCES Patrocinador(cif_empresa)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_PATROCINAR_EDICION
+        FOREIGN KEY (id_evento, fecha) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Categoria (
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    CONSTRAINT PK_CATEGORIA PRIMARY KEY (nombre)
+);
+
+CREATE TABLE Pertenecer (
+    id_evento INT NOT NULL,
+    nombre_categoria VARCHAR(100) NOT NULL,
+    CONSTRAINT PK_PERTENECER PRIMARY KEY (id_evento, nombre_categoria),
+    CONSTRAINT FK_PERTENECER_EVENTO
+        FOREIGN KEY (id_evento) REFERENCES Evento(id)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT FK_PERTENECER_CATEGORIA
+        FOREIGN KEY (nombre_categoria) REFERENCES Categoria(nombre)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Actuar (
+    NIF_Artista VARCHAR(9) NOT NULL,
+    id_evento INT NOT NULL,
+    fecha DATE NOT NULL,
+    CONSTRAINT PK_ACTUAR
+        PRIMARY KEY (NIF_Artista, id_evento, fecha),
+    CONSTRAINT FK_ACTUAR_ARTISTA
+        FOREIGN KEY (NIF_Artista)
+        REFERENCES Artista(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_ACTUAR_EDICION
+        FOREIGN KEY (id_evento, fecha) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Administrar (
+    id_evento INT NOT NULL,
+    fecha DATE NOT NULL,
+    NIF_Admin VARCHAR(9)  NOT NULL,
+    CONSTRAINT PK_ADMINISTRAR
+        PRIMARY KEY (id_evento, fecha, NIF_Admin),
+    CONSTRAINT FK_ADMINISTRAR_EDICION
+        FOREIGN KEY (id_evento, fecha) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT FK_ADMINISTRAR_ADMINISTRADOR
+        FOREIGN KEY (NIF_Admin) REFERENCES Administrador(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Permisos_administrador (
+    id_evento INT NOT NULL,
+    fecha DATE NOT NULL,
+    NIF_Admin VARCHAR(9)  NOT NULL,
+    permiso   VARCHAR(50) NOT NULL,
+    CONSTRAINT PK_PERMISOS_ADMINISTRADOR
+        PRIMARY KEY (id_evento, fecha, NIF_Admin, permiso),
+    CONSTRAINT FK_PERMISOS_ADMINISTRADOR
+        FOREIGN KEY (id_evento, fecha, NIF_Admin)
+        REFERENCES Administrar(id_evento, fecha, NIF_Admin)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Lista_Espera (
+    id SERIAL NOT NULL,
+    fechaCreacion DATE NOT NULL DEFAULT (CURRENT_DATE),
+    id_evento INT  NOT NULL,
+    fecha_edicion DATE NOT NULL,
+    CONSTRAINT PK_LISTA_DE_ESPERA PRIMARY KEY (id),
+    CONSTRAINT FK_LISTA_EDICION
+        FOREIGN KEY (id_evento, fecha_edicion) REFERENCES Edicion(id_evento, fecha)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Inscribirse (
+    NIF_Cliente VARCHAR(9) NOT NULL,
+    id_listaEspera INT NOT NULL,
+    fecha DATE NOT NULL DEFAULT (CURRENT_DATE),
+    CONSTRAINT PK_INSCRIBIRSE PRIMARY KEY (NIF_Cliente, id_listaEspera, fecha),
+    CONSTRAINT FK_INSCRIBIRSE_CLIENTE
+        FOREIGN KEY (NIF_Cliente) REFERENCES Cliente(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_INSCRIBIRSE_LISTA
+        FOREIGN KEY (id_listaEspera) REFERENCES Lista_Espera(id)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+CREATE TABLE Merchandising (
+    referencia VARCHAR(50) NOT NULL,
+    nombre VARCHAR(150) NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    precio DECIMAL(8,2) NOT NULL CHECK (precio >= 0),
+    CONSTRAINT PK_MERCHANDISING PRIMARY KEY (referencia)
+);
+
+CREATE TABLE Comprar_Merch (
+    NIF_Cliente VARCHAR(9) NOT NULL,
+    referencia_Merch VARCHAR(50) NOT NULL,
+    CONSTRAINT PK_COMPRAR_MERCH PRIMARY KEY (NIF_Cliente, referencia_Merch),
+    CONSTRAINT FK_COMPRAR_MERCH_CLIENTE
+        FOREIGN KEY (NIF_Cliente) REFERENCES Cliente(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_COMPRAR_MERCH_MERCH
+        FOREIGN KEY (referencia_Merch) REFERENCES Merchandising(referencia)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);
+
+CREATE TABLE Tener_Merch (
+    NIF_Artista VARCHAR(9) NOT NULL,
+    referencia_merch VARCHAR(50) NOT NULL,
+    CONSTRAINT PK_TENER_MERCH PRIMARY KEY (NIF_Artista, referencia_merch),
+    CONSTRAINT FK_TENER_MERCH_ARTISTA
+        FOREIGN KEY (NIF_Artista)
+        REFERENCES Artista(NIF)
+        ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT FK_TENER_MERCH_MERCH
+        FOREIGN KEY (referencia_merch) REFERENCES Merchandising(referencia)
+        ON DELETE RESTRICT ON UPDATE CASCADE
+);

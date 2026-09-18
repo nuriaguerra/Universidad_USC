@@ -1,0 +1,91 @@
+EJERCIO 6
+
+
+/*#include <stdio.h>
+
+// Función para calcular el factorial de un número
+unsigned long long factorial(int n) {
+    unsigned long long result = 1;
+    for (int i = 1; i <= n; i++) {
+        result *= i;
+    }
+    return result;
+}
+
+// Función para calcular el seno usando la serie de Taylor
+double seno(double x) {
+    double suma = 0.0;
+    int signo = 1; // Alterna entre positivo y negativo
+    for (int n = 0; n < 20; n++) { // 20 términos de la serie
+        int exponente = 2 * n + 1; // 1, 3, 5, 7, ...
+        suma += signo * (pow(x, exponente) / factorial(exponente));
+        signo *= -1; // Cambia el signo
+    }
+    return suma;
+}
+
+// Función principal
+int main() {
+    double x;
+
+    printf("Introduce el ángulo en radianes: ");
+    scanf("%lf", &x);
+
+    double resultado = seno(x);
+    printf("El seno de %.2f radianes es: %.6f\n", x, resultado);
+
+    return 0;
+}
+*/
+
+
+
+/*Función factorial: Esta función calcula el factorial de un número entero n.
+
+Tipo de retorno: unsigned long long se usa para manejar números grandes, ya que el factorial crece rápidamente.
+
+Inicialización: Se inicializa result a 1.
+
+Bucle for: Se itera desde 1 hasta n, multiplicando result por i en cada paso. Así se obtiene el factorial.
+
+Retorno: Devuelve el resultado del factorial.
+
+
+Función seno: Calcula el seno de x usando la serie de Taylor.
+
+Parámetro x: El ángulo en radianes para el cual queremos calcular el seno.
+
+Variable suma: Almacena la suma total de los términos de la serie.
+
+Variable signo: Alterna entre 1 y -1 para los términos positivos y negativos de la serie.
+
+Bucle for: Se ejecuta 20 veces para calcular 20 términos de la serie.
+
+    int exponente = 2 * n + 1: Calcula el exponente para el término actual (1, 3, 5, ...).
+
+    Cálculo del término: Se agrega el término a suma:
+        pow(x, exponente): Calcula 𝑥^exponente.
+        factorial(exponente): Obtiene el factorial del exponente.
+        Se multiplica por signo para alternar el signo.
+
+    signo *= -1: Cambia el signo para el siguiente término.
+
+Retorno: Devuelve el valor de suma, que es el seno aproximado.
+
+
+
+Función main: Es el punto de entrada del programa.
+
+Declaración de double x: Se declara una variable para almacenar el ángulo en radianes.
+
+Entrada del usuario:
+    printf: Muestra un mensaje pidiendo el ángulo en radianes.
+    scanf: Lee el valor introducido por el usuario y lo almacena en x.
+
+Cálculo del seno: Se llama a la función seno con el valor x, y se almacena el resultado en resultado.
+
+Salida:
+    printf: Imprime el resultado con dos decimales para el ángulo y seis decimales para el seno.
+
+return 0: Indica que el programa ha terminado exitosamente.
+

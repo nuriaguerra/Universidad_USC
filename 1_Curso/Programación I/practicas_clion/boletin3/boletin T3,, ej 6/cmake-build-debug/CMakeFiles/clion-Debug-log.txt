@@ -1,0 +1,1 @@
+CMakeLists.txt not found in C:\Users\Propietario\CLionProjects\boletin T3,, ej 6 Select CMakeLists.txt

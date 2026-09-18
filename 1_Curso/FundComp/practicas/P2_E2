@@ -1,0 +1,22 @@
+# segmento de datos
+.data
+a: .word 305419896
+b: .word -19088744
+c: .word 0
+# segmento de texto
+.text
+.globl main
+main:
+la $t0, a # Carga la direccion de a en $t0
+lw $a1, 0($t0) # Carga el valor contenido en a en $a1
+la $t0, b # Carga la direccion de b en $t0
+lw $a2, 0($t0) # Carga el valor contenido en b en $a2
+la $t0, c # Carga la direccion de c en $t0
+lw $a0, 0($t0) # Carga el valor contenido en c en $a0
+add $a0, $a1, $a2 # Hace $a0 = $a1+$a2
+sw $a0, 0($t0) # Guarda el valor contenido en $a0 en
+# la direccion indicada por $t0
+addi $v0, $zero, 1 # Codigo syscall 1 = imprime el entero en $a0
+syscall # Llamada al sistema
+addi $v0, $zero, 10 # Codigo syscall 10 = Finaliza ejecucion
+syscall # Llamada al sistema

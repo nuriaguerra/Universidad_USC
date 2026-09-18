@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso Completo UML — Examen</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #080810;
+    --surface: #0f0f1a;
+    --surface2: #131320;
+    --border: #1c1c30;
+    --border2: #252540;
+    --purple: #8b5cf6;
+    --purple-dim: #4c1d95;
+    --cyan: #22d3ee;
+    --cyan-dim: #0e4f5f;
+    --amber: #f59e0b;
+    --amber-dim: #78350f;
+    --green: #34d399;
+    --green-dim: #064e3b;
+    --red: #f87171;
+    --red-dim: #7f1d1d;
+    --pink: #f472b6;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0c0c1e 0%, #16083a 50%, #080c2a 100%);
+    border-bottom: 2px solid var(--purple);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 4px 32px rgba(139,92,246,.2);
+  }
+  .header h1 {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .header h1 em { color: var(--purple); font-style: normal; }
+  .badge {
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 40px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 61px;
+    z-index: 199;
+  }
+  .nav a {
+    color: var(--text3);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .nav a:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 1500px; margin: 0 auto; padding: 24px 40px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 28px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    padding: 11px 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .card-body { padding: 16px 18px; }
+
+  /* color themes */
+  .t-purple .card-header { background: #12082a; color: #c4b5fd; }
+  .t-purple .card-header .dot { background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+  .t-cyan .card-header { background: #051820; color: #67e8f9; }
+  .t-cyan .card-header .dot { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+  .t-amber .card-header { background: #1a1000; color: #fcd34d; }
+  .t-amber .card-header .dot { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+  .t-green .card-header { background: #041a10; color: #6ee7b7; }
+  .t-green .card-header .dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .t-red .card-header { background: #1a0606; color: #fca5a5; }
+  .t-red .card-header .dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
+  .t-pink .card-header { background: #1a0614; color: #f9a8d4; }
+  .t-pink .card-header .dot { background: var(--pink); box-shadow: 0 0 6px var(--pink); }
+
+  /* ── GRID LAYOUTS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+  /* ── BLOCK (inner section) ── */
+  .block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px 14px;
+  }
+  .block h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── LIST ── */
+  ul.lst { list-style: none; padding: 0; }
+  ul.lst li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 4px 0;
+    font-size: 12px;
+    color: #cbd5e1;
+    border-bottom: 1px solid #0c0c1a;
+  }
+  ul.lst li:last-child { border-bottom: none; }
+  ul.lst li::before { content: '▸'; color: var(--cyan); flex-shrink: 0; font-size: 10px; margin-top: 3px; }
+  ul.lst li b { color: #fff; font-weight: 600; }
+  ul.lst li em { color: var(--amber); font-style: normal; font-weight: 600; font-family: var(--mono); font-size: 11px; }
+
+  /* ── TABLE ── */
+  table.tbl { width: 100%; border-collapse: collapse; }
+  table.tbl th {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+    background: var(--surface2);
+  }
+  table.tbl td {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    border-bottom: 1px solid #0c0c18;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl td:first-child { font-family: var(--mono); font-weight: 700; font-size: 11px; white-space: nowrap; }
+  table.tbl tr:hover td { background: #0d0d1a; }
+
+  /* ── PATTERN CARD ── */
+  .pcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .pcard {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    position: relative;
+  }
+  .pcard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 8px 8px 0 0;
+  }
+  .pcard.crea::before { background: var(--purple); }
+  .pcard.estruct::before { background: var(--cyan); }
+  .pcard.comp::before { background: var(--green); }
+
+  .pcard .pname {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pcard.crea .pname { color: #c4b5fd; }
+  .pcard.estruct .pname { color: #67e8f9; }
+  .pcard.comp .pname { color: #6ee7b7; }
+
+  .ptag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  .ptag.crea { background: #2e1065; color: #c4b5fd; border: 1px solid #4c1d95; }
+  .ptag.estruct { background: #083344; color: #67e8f9; border: 1px solid #0e4f5f; }
+  .ptag.comp { background: #022c22; color: #6ee7b7; border: 1px solid #064e3b; }
+
+  .pcard p { font-size: 11.5px; color: #94a3b8; margin-top: 4px; line-height: 1.55; }
+  .pcard p b { color: var(--text); }
+  .pcard p em { color: var(--amber); font-style: normal; font-size: 11px; font-family: var(--mono); font-weight: 600; }
+
+  .pcard .pdiff {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: #64748b;
+  }
+  .pcard .pdiff b { color: #94a3b8; }
+
+  /* ── TIPS / ALERTS ── */
+  .tip {
+    display: flex;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+  .tip.warn { background: #1a1200; border: 1px solid #5c3d00; color: #fde68a; }
+  .tip.danger { background: #1a0606; border: 1px solid #7f1d1d; color: #fca5a5; }
+  .tip.ok { background: #041a10; border: 1px solid #064e3b; color: #6ee7b7; }
+  .tip.info { background: #051820; border: 1px solid #0e4f5f; color: #67e8f9; }
+  .tip.purple { background: #12082a; border: 1px solid #4c1d95; color: #c4b5fd; }
+  .tip::before { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+  .tip.warn::before { content: '⚠'; }
+  .tip.danger::before { content: '✗'; }
+  .tip.ok::before { content: '✓'; }
+  .tip.info::before { content: 'ℹ'; }
+  .tip.purple::before { content: '★'; }
+  .tip b { font-weight: 700; }
+
+  /* ── INLINE TAGS ── */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  .tag.p { background: #2e1065; color: #c4b5fd; }
+  .tag.c { background: #083344; color: #67e8f9; }
+  .tag.g { background: #022c22; color: #6ee7b7; }
+  .tag.a { background: #78350f; color: #fcd34d; }
+  .tag.r { background: #7f1d1d; color: #fca5a5; }
+
+  /* ── DIVIDER ── */
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+  /* ── KEY BOX ── */
+  .keybox {
+    background: #120a28;
+    border: 1px solid #3b2070;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #d4b8ff;
+    line-height: 1.7;
+  }
+  .keybox b { color: #fff; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+
+  p.desc { font-size: 12px; color: #94a3b8; margin-bottom: 10px; line-height: 1.6; }
+
+  @media (max-width: 1000px) {
+    .grid-2, .grid-3, .grid-4, .pcards { grid-template-columns: 1fr; }
+    .main, .header, .nav { padding-left: 16px; padding-right: 16px; }
+    .nav { top: 55px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>UML <em>&</em> Patrones de Diseño — Repaso Completo</h1>
+  <div class="badge">Examen mañana</div>
+</div>
+
+<div class="nav">
+  <a href="#s1">Principios UML</a>
+  <a href="#s2">Diagramas</a>
+  <a href="#s3">Relaciones</a>
+  <a href="#s4">Casos de Uso</a>
+  <a href="#s5">Clases</a>
+  <a href="#s6">Interfaces</a>
+  <a href="#s7">Interacción</a>
+  <a href="#s8">Otros Diag.</a>
+  <a href="#s9">Extensibilidad</a>
+  <a href="#s10">Patrones General</a>
+  <a href="#s11">Creación</a>
+  <a href="#s12">Estructurales</a>
+  <a href="#s13">Comportamiento</a>
+  <a href="#s14">Trampas Test</a>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1. PRINCIPIOS UML -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s1">01 — Principios de UML</div>
+
+<div class="card">
+  <div class="card-header t-purple"><div class="dot"></div>¿Qué es UML y para qué sirve?</div>
+  <div class="card-body">
+    <div class="grid-2">
+      <div>
+        <p class="desc">UML (Unified Modeling Language) es un <b>lenguaje gráfico estándar</b> para visualizar, especificar, construir y documentar los planos de un sistema. Surgió de la confluencia de tres métodos: Booch, OOSE (Jacobson) y OMT (Rumbaugh).</p>
+        <ul class="lst">
+          <li>Un <b>modelo</b> es una simplificación completa y consistente de la realidad. Resalta lo relevante y oculta lo irrelevante para un nivel de abstracción dado.</li>
+          <li>Hay dos tipos de modelos: <b>estructurales</b> (organización estática) y <b>de comportamiento</b> (dinámica del sistema).</li>
+          <li>UML indica <b>cómo</b> crear y leer modelos bien formados, pero NO qué modelos crear ni cuándo. <em>Método = Lenguaje + Proceso</em></li>
+          <li>Se modela para producir software de calidad duradera. Cuanto más grande el sistema, más necesario el modelado.</li>
+          <li>Los bloques de construcción son: <b>elementos</b> (abstracciones), <b>relaciones</b> y <b>diagramas</b>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Principios del modelado</h4>
+          <ul class="lst">
+            <li>La elección de los modelos <b>influye en cómo se afronta el problema</b>.</li>
+            <li>Todo modelo se puede expresar en <b>distintos niveles de abstracción</b>.</li>
+            <li>Los mejores modelos están <b>ligados a la realidad</b> (no enmascaran detalles importantes).</li>
+            <li>Un sistema no trivial necesita <b>múltiples modelos</b> casi independientes.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#c4b5fd">Recomendaciones al trazar diagramas</h4>
+          <ul class="lst">
+            <li>Tener presente el <b>propósito</b> del diagrama y nombrarlo significativamente.</li>
+            <li>Revelar solo el <b>nivel de detalle suficiente</b> (nunca siempre el máximo).</li>
+            <li>Mantener <b>equilibrio</b> entre diagramas estructurales y de comportamiento.</li>
+            <li>Enfocarse en <b>un solo aspecto</b> del sistema.</li>
+            <li>Evitar <b>cruces de líneas</b> y colocar cerca elementos semánticamente próximos.</li>
+            <li>Evitar diagramas extraños o redundantes.</li>
+          </ul>
+        </div>
+        <div class="tip danger"><b>FALSO siempre en test:</b> "proporcionar el máximo nivel de detalle en todo momento" — incorrecto.</div>
+      </div>
+    </div>
+    <hr class="div">
+    <div class="grid-3">
+      <div class="block">
+        <h4 style="color:#67e8f9">Nivel Conceptual</h4>
+        <p style="font-size:12px;color:#94a3b8">Representación del dominio de forma abstracta, sin pensar en software. Conceptos clave del dominio (Cliente, Producto, Pedido...).</p>
+      </div>
+      <div class="block">
+        <h4 style="color:#67e8f9">Nivel de Especificación</h4>
+        <p style="font-size:12px;color:#94a3b8">Definición de interfaces del sistema: cómo interactúan los componentes entre sí. Se fijan tipos y restricciones. No se decide cómo se implementa.</p>
+      </div>
+      <div class="block">
+        <h4 style="color:#67e8f9">Nivel de Implementación</h4>
+        <p style="font-size:12px;color:#94a3b8">Detalle real en código: clases, métodos y campos. Incluye estructuras de datos concretas de un lenguaje de programación.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 2. TIPOS DE DIAGRAMAS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s2">02 — Tipos de Diagramas UML</div>
+
+<div class="card">
+  <div class="card-header t-cyan"><div class="dot"></div>Diagramas Estructurales (Estáticos)</div>
+  <div class="card-body">
+    <table class="tbl">
+      <tr>
+        <th>Diagrama</th>
+        <th>¿Para qué sirve?</th>
+        <th>Contenido principal</th>
+        <th>Lo que NO hace</th>
+      </tr>
+      <tr>
+        <td style="color:#67e8f9">Clases</td>
+        <td>Columna vertebral del modelado OO. Estructura estática del sistema. Vocabulario del dominio, estructura de colaboraciones, esquema conceptual de BD.</td>
+        <td>Clases, interfaces, colaboraciones, relaciones (dep., gen., asoc., realiz.)</td>
+        <td><b>No modela flujo de trabajo (workflow).</b> No muestra comportamiento.</td>
+      </tr>
+      <tr>
+        <td style="color:#67e8f9">Objetos</td>
+        <td>Foto estática de instancias en un momento concreto del tiempo. Modelar estructuras de datos.</td>
+        <td>Objetos (instancias), enlaces entre ellos, valores de atributos (estado).</td>
+        <td><b>No hay mensajes.</b> Son "diagramas de colaboración sin mensajes".</td>
+      </tr>
+      <tr>
+        <td style="color:#67e8f9">Paquetes</td>
+        <td>Agrupación lógica de elementos. Modelar distintas vistas de la arquitectura. Gestionar complejidad.</td>
+        <td>Paquetes, dependencias «import» entre ellos.</td>
+        <td>No son instanciables (invisibles en tiempo de ejecución).</td>
+      </tr>
+      <tr>
+        <td style="color:#67e8f9">Componentes</td>
+        <td>Partes físicas reemplazables del sistema. Encapsulamiento físico de clases.</td>
+        <td>Componentes (DLL, JAR, EXE…), interfaces que proveen/consumen, dependencias.</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td style="color:#67e8f9">Despliegue</td>
+        <td>Topología del hardware en ejecución. Decisiones de distribución, rendimiento y escalabilidad.</td>
+        <td>Nodos (recursos físicos), componentes desplegados, conexiones.</td>
+        <td>—</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header t-amber"><div class="dot"></div>Diagramas de Comportamiento (Dinámicos)</div>
+  <div class="card-body">
+    <table class="tbl">
+      <tr>
+        <th>Diagrama</th>
+        <th>¿Para qué sirve?</th>
+        <th>Contenido principal</th>
+        <th>Diferencia clave</th>
+      </tr>
+      <tr>
+        <td style="color:#fcd34d">Casos de Uso</td>
+        <td>Capturar requisitos funcionales y delimitar frontera sistema-entorno. Guiar la construcción del sistema.</td>
+        <td>Actores, casos de uso, relaciones (include, extend, generalización).</td>
+        <td>Vista externa. <b>No muestra flujo de ejecución ni despliegue.</b></td>
+      </tr>
+      <tr>
+        <td style="color:#fcd34d">Secuencia</td>
+        <td>Modelar el comportamiento de un caso de uso. Ordenación temporal de mensajes.</td>
+        <td>Objetos, líneas de vida, focos de control, mensajes ordenados en el tiempo.</td>
+        <td>Eje vertical = tiempo. Preferible para iteraciones y bifurcaciones sencillas.</td>
+      </tr>
+      <tr>
+        <td style="color:#fcd34d">Comunicación / Colaboración</td>
+        <td>Mismo propósito que secuencia pero enfocado en la estructura de objetos. Bifurcaciones complejas.</td>
+        <td>Objetos, enlaces, mensajes numerados (Dewey), estereotipos de enlace.</td>
+        <td>Hace explícitos los enlaces. Número de secuencia indica orden.</td>
+      </tr>
+      <tr>
+        <td style="color:#fcd34d">Estados</td>
+        <td>Modelar el comportamiento de <b>UN SOLO objeto</b> a través de varios casos de uso.</td>
+        <td>Estados, transiciones, eventos, guardas, acciones.</td>
+        <td>Solo un objeto. Evento disparo, guarda y acción son opcionales.</td>
+      </tr>
+      <tr>
+        <td style="color:#fcd34d">Actividades</td>
+        <td>Flujos de trabajo, algoritmos. Modelar comportamiento a través de múltiples CU o hilos.</td>
+        <td>Actividades, transiciones, calles (swimlanes), barras de sincronización.</td>
+        <td>Caso especial de estados. Fomenta búsqueda de actividades paralelas.</td>
+      </tr>
+    </table>
+    <div class="tip info" style="margin-top:10px"><b>Resumen de uso por scope:</b> Diagramas de interacción → comportamiento de 1 CU con varios objetos. Diagramas de estados → comportamiento de 1 objeto en varios CU. Diagramas de actividades → comportamiento en múltiples CU o hilos.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 3. RELACIONES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s3">03 — Relaciones UML</div>
+
+<div class="card">
+  <div class="card-header t-red"><div class="dot"></div>Las 4+2 Relaciones — Diferencias Completas</div>
+  <div class="card-body">
+    <table class="tbl">
+      <tr>
+        <th>Relación</th>
+        <th>Fortaleza</th>
+        <th>¿Entre iguales?</th>
+        <th>Definición</th>
+        <th>Indica que...</th>
+        <th>Clave de examen</th>
+      </tr>
+      <tr>
+        <td><span class="tag r">Dependencia</span></td>
+        <td>La MÁS DÉBIL</td>
+        <td>NO</td>
+        <td>Cambios en A pueden afectar a B que la usa. Relación de uso temporal.</td>
+        <td>Una clase instancia a otra / usa como parámetro / devuelve como retorno / accede a una variable global.</td>
+        <td>NO indica que instancias de una puedan sustituir a las de la otra. La más débil.</td>
+      </tr>
+      <tr>
+        <td><span class="tag p">Generalización</span></td>
+        <td>Jerárquica</td>
+        <td>NO</td>
+        <td>"Es un tipo de". Hijo hereda del padre. Principio de sustitución: instancias del hijo pueden sustituir al padre.</td>
+        <td>Herencia. Subclases heredan atributos y operaciones. Polimorfismo.</td>
+        <td>En UML se admite herencia múltiple. Evitar ciclos. Se rige por el principio de sustitución.</td>
+      </tr>
+      <tr>
+        <td><span class="tag c">Asociación</span></td>
+        <td>Estructural</td>
+        <td><b>SÍ ✓ ÚNICA</b></td>
+        <td>Relación estructural entre objetos del mismo nivel. Permite navegar de objetos de A a objetos de B.</td>
+        <td>Necesidad de navegar entre objetos de dos clases. Vínculo semántico en tiempo de ejecución.</td>
+        <td>Es la <b>única relación entre iguales</b>. Si hay que navegar entre objetos, se necesita asociación.</td>
+      </tr>
+      <tr>
+        <td><span class="tag g">Realización</span></td>
+        <td>Jerárquica</td>
+        <td>NO</td>
+        <td>A dos bandas: uno especifica un contrato y el otro se compromete a cumplirlo.</td>
+        <td>Interfaz→Clase (clase realiza interfaz). CasoDeUso→Colaboración.</td>
+        <td>No es dependencia. Es bidireccional: contrato + cumplimiento.</td>
+      </tr>
+      <tr>
+        <td><span class="tag a">Agregación</span></td>
+        <td>Asociación débil todo-partes</td>
+        <td>SÍ (es asociación)</td>
+        <td>Relación todo-partes. Las partes pueden existir sin el todo. Relación débil.</td>
+        <td>Las partes tienen ciclo de vida independiente del todo. Las partes pueden compartirse entre varios todos.</td>
+        <td><b>Multiplicidad del TODO: cualquiera.</b> Partes SÍ se pueden compartir.</td>
+      </tr>
+      <tr>
+        <td><span class="tag a">Composición</span></td>
+        <td>Asociación fuerte todo-partes</td>
+        <td>SÍ (es asociación)</td>
+        <td>Agregación fuerte. Las partes NO existen sin el todo. Las partes viven y mueren con el todo.</td>
+        <td>El todo gestiona la creación y destrucción de sus partes. Fuerte pertenencia.</td>
+        <td><b>Multiplicidad del TODO: exactamente 1.</b> Partes NO se comparten. Diferencia principal con agregación.</td>
+      </tr>
+    </table>
+    <hr class="div">
+    <div class="grid-2">
+      <div>
+        <div class="block">
+          <h4 style="color:#fca5a5">Propiedades de la Asociación</h4>
+          <ul class="lst">
+            <li><b>Nombre</b>: etiqueta que describe la relación (nunca nombre Y roles a la vez).</li>
+            <li><b>Rol</b>: papel que juega cada clase en la asociación.</li>
+            <li><b>Multiplicidad</b>: número de instancias participantes (1, *, 0..1, 1..*).</li>
+            <li><b>Navegabilidad</b>: dirección en que se puede acceder (→ unidireccional, — bidireccional). La responsabilidad de mantener referencias recae en el extremo opuesto al destino.</li>
+            <li><b>Visibilidad del rol</b>: pública (+), protegida (#), privada (-), paquete (~). Regula acceso desde terceros.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#fca5a5">Clase-Asociación</h4>
+          <ul class="lst">
+            <li>Combina propiedades de <b>clase y asociación</b>.</li>
+            <li>Se usa cuando una asociación necesita <b>atributos propios</b> (ej: salario en relación Compañía-Persona).</li>
+          </ul>
+          <h4 style="color:#fca5a5" style="margin-top:10px">Agregación vs Composición — Resumen</h4>
+          <ul class="lst">
+            <li><b>Agregación</b>: relación débil. Partes viven sin el todo. Multiplicidad todo = cualquiera. Partes compartibles.</li>
+            <li><b>Composición</b>: relación fuerte. Partes mueren con el todo. Multiplicidad todo = 1. Partes no compartibles.</li>
+          </ul>
+        </div>
+        <div class="tip warn"><b>Navegabilidad en composición/agregación:</b> SÍ se puede especificar, porque ambas son asociaciones.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 4. CASOS DE USO -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s4">04 — Casos de Uso</div>
+
+<div class="card">
+  <div class="card-header t-green"><div class="dot"></div>Modelado de Casos de Uso — Completo</div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div>
+        <div class="block">
+          <h4 style="color:#6ee7b7">Conceptos Fundamentales</h4>
+          <ul class="lst">
+            <li><b>Caso de uso</b>: interacción típica entre el sistema y su entorno. Conjunto de escenarios ligados por un objetivo común.</li>
+            <li><b>Escenario</b>: instancia del caso de uso. Secuencia específica de acciones.</li>
+            <li><b>Actor</b>: cualquier <b>agente externo</b> que interacciona con el sistema. No necesariamente humano (puede ser otro sistema, un temporizador…).</li>
+            <li>Un actor puede participar en varios CU y viceversa.</li>
+            <li>Los CU capturan <b>requisitos funcionales</b>. No de calidad, evolución ni interfaz.</li>
+            <li>Representan una <b>vista externa</b>: no correlacionan con clases internas.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#6ee7b7">Utilidades del Diagrama de CU</h4>
+          <ul class="lst">
+            <li><b>Delimitar la frontera</b> entre el sistema y su entorno.</li>
+            <li>Capturar <b>requisitos funcionales</b>.</li>
+            <li><b>Guiar la construcción</b> del sistema.</li>
+            <li>Comunicar entre desarrolladores, expertos del dominio y usuarios.</li>
+          </ul>
+          <h4 style="color:#6ee7b7" style="margin-top:10px">¿Cuándo se asocia un actor a un CU?</h4>
+          <ul class="lst">
+            <li>Si el actor <b>obtiene algún beneficio</b> de la ejecución del caso de uso.</li>
+            <li>NO solo si lo desencadena, ni solo si recibe información.</li>
+          </ul>
+          <div class="tip warn"><b>Pre/postcondiciones:</b> no hay notación gráfica específica en UML para representarlas.</div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#6ee7b7">Relaciones entre Casos de Uso</h4>
+          <ul class="lst">
+            <li><em>«include»</em> — <b>Inclusión</b>: factoriza comportamiento común. El CU base SIEMPRE ejecuta el incluido. Evita repetición.</li>
+            <li><em>«extend»</em> — <b>Extensión</b>: amplía funcionalidad de forma controlada en <b>puntos de extensión</b>. Comportamiento opcional o variante.</li>
+            <li><b>Generalización</b>: el hijo hereda el comportamiento del padre y <b>puede ejecutarse en su lugar</b> (principio de sustitución). Puede añadir o redefinir.</li>
+          </ul>
+          <div class="tip danger"><b>NO existe</b> la relación de "Asociación" entre casos de uso.</div>
+          <div class="tip info"><b>Relación entre actores:</b> solo <b>Generalización</b>.</div>
+          <div class="tip ok"><b>Realización CU → Colaboración:</b> cada CU se realiza mediante una colaboración de clases.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 5. CLASES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s5">05 — Modelado de Clases</div>
+
+<div class="card">
+  <div class="card-header t-purple"><div class="dot"></div>Clases, Objetos y Responsabilidades</div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Definición y Estructura</h4>
+          <ul class="lst">
+            <li>Una <b>clase</b>: descripción de un conjunto de objetos que comparten atributos, operaciones, relaciones y semántica.</li>
+            <li>Un <b>objeto</b>: cada uno de los representantes (instancias) de una clase.</li>
+            <li><b>Atributos</b>: propiedades. Sintaxis: <em>visibilidad nombre [mult] : tipo = valor {props}</em></li>
+            <li><b>Operaciones</b>: servicios requeribles. Sintaxis: <em>visibilidad nombre(params) : retorno</em></li>
+            <li>Atributos y operaciones son el <b>medio para asumir responsabilidades</b>.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#c4b5fd">Tarjetas CRC</h4>
+          <ul class="lst">
+            <li>NO forman parte de UML.</li>
+            <li>Contienen: nombre, <b>responsabilidades</b> y <b>colaboradores</b>.</li>
+            <li>Fomentan la discusión entre desarrolladores.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Tipos de Clases Especiales</h4>
+          <ul class="lst">
+            <li><b>Clase abstracta</b>: nombre en cursiva. No se puede instanciar.</li>
+            <li><b>Clase hoja</b> {leaf}: no especializable, no se puede heredar de ella.</li>
+            <li><b>Clase raíz</b> {root}: no generalizable, no puede heredar de nadie.</li>
+            <li><b>Clase utilidad</b> «utility»: multiplicidad 0. Solo atributos y operaciones con alcance de clasificador.</li>
+            <li><b>Singleton</b> «singleton»: multiplicidad 1. Una sola instancia.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#c4b5fd">Alcance (Scope)</h4>
+          <ul class="lst">
+            <li><b>Alcance de instancia</b>: cada objeto tiene su propia copia. Por defecto.</li>
+            <li><b>Alcance de clasificador</b> (estático): un único valor compartido por todos los representantes. <b>Aparece subrayado en UML.</b></li>
+          </ul>
+          <div class="tip info">Si una operación se hace a nivel de clase → <b>tiene alcance de clasificador</b>. No se dice "estática" en UML, aunque en Java corresponda a static.</div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Visibilidad</h4>
+          <ul class="lst">
+            <li><b>+ Pública</b>: accesible desde cualquier clasificador externo.</li>
+            <li><b># Protegida</b>: accesible desde subclases.</li>
+            <li><b>- Privada</b>: solo dentro de la propia clase.</li>
+            <li><b>~ Paquete</b>: accesible solo dentro del mismo paquete.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#c4b5fd">Reglas de herencia en UML</h4>
+          <ul class="lst">
+            <li>UML admite <b>herencia múltiple</b> (Java no).</li>
+            <li>Una clase <b>puede especializar varias clases</b> y realizar varias interfaces.</li>
+            <li><b>NO admisible</b>: que una clase generalice (sea padre de) varias clases Y además especialice (herede de) varias interfaces.</li>
+          </ul>
+          <div class="tip warn"><b>A nivel de diseño:</b> si el tipo de un atributo coincide con otra clase del modelo, se debe modelar como <b>asociación</b>, no como atributo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 6. INTERFACES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s6">06 — Interfaces y Realización</div>
+
+<div class="card">
+  <div class="card-header t-cyan"><div class="dot"></div>Interfaces</div>
+  <div class="card-body">
+    <div class="grid-2">
+      <div>
+        <p class="desc">Una <b>interfaz</b> es una colección de operaciones que especifica un servicio prestado por una clase o componente. Es una <b>frontera entre el comportamiento deseado</b> (¿qué hace?) y su implementación (¿cómo lo hace?).</p>
+        <ul class="lst">
+          <li>Siempre proporcionan <b>operaciones</b>. Nunca atributos. Nunca métodos (implementación).</li>
+          <li>Especifican un contrato sin dictar su implementación.</li>
+          <li>Una clase o componente puede realizar <b>muchas interfaces</b> (las provee).</li>
+          <li>Un clasificador puede <b>depender de una interfaz</b> (la consume/usa).</li>
+        </ul>
+        <div class="tip ok"><b>Relaciones en las que SÍ puede participar una interfaz:</b> generalización (con otras interfaces), asociación, dependencia, realización.</div>
+        <div class="tip danger"><b>Una interfaz NO puede generalizar a una clase.</b> La flecha de generalización no puede ir de interfaz a clase.</div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#67e8f9">¿Qué puede y no puede hacer una interfaz?</h4>
+          <table class="tbl">
+            <tr><th>Acción</th><th>¿Posible?</th></tr>
+            <tr><td>Ser especializada por otra interfaz</td><td style="color:#6ee7b7">SÍ</td></tr>
+            <tr><td>Generalizar a una clase</td><td style="color:#f87171">NO</td></tr>
+            <tr><td>Ser realizada por una clase</td><td style="color:#6ee7b7">SÍ</td></tr>
+            <tr><td>Recibir una dependencia de una clase</td><td style="color:#6ee7b7">SÍ</td></tr>
+            <tr><td>Asociarse a otra interfaz</td><td style="color:#6ee7b7">SÍ</td></tr>
+            <tr><td>Tener atributos</td><td style="color:#f87171">NO</td></tr>
+            <tr><td>Tener métodos (implementación)</td><td style="color:#f87171">NO</td></tr>
+            <tr><td>Tener operaciones</td><td style="color:#6ee7b7">SÍ (siempre)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 7. DIAGRAMAS DE INTERACCIÓN -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s7">07 — Diagramas de Interacción</div>
+
+<div class="card">
+  <div class="card-header t-amber"><div class="dot"></div>Mensajes, Interacciones y Tipos de Diagramas</div>
+  <div class="card-body">
+    <div class="grid-2">
+      <div>
+        <div class="block">
+          <h4 style="color:#fcd34d">Tipos de Mensajes (en diagramas de interacción)</h4>
+          <ul class="lst">
+            <li><b>Llamada (Call)</b>: invocación de operación. <b>Síncrona</b> — el emisor espera hasta que el receptor termine. Foco de control en el emisor mientras espera.</li>
+            <li><b>Señal (Signal)</b>: estímulo asíncrono. El emisor <b>no bloquea</b>, continúa su ejecución. La respuesta puede tardar.</li>
+            <li><b>Retorno</b>: devuelve un valor o indica finalización. Opcional en UML (si aparece, debe estar asociado a una llamada previa).</li>
+            <li><b>Creación</b>: instanciar un objeto. En Java corresponde a llamada al constructor. El objeto aparece en ese punto de la línea de vida.</li>
+            <li><b>Destrucción</b>: eliminar un objeto. Se representa con una X al final de la línea de vida.</li>
+          </ul>
+          <div class="tip danger"><b>NO son tipos de mensaje:</b> "eventos de disparo y acciones" ni "excepciones e interrupciones" como categoría. La lista correcta es: llamadas, señales, retornos, creaciones y destrucciones.</div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#fcd34d">Diferencias: Secuencia vs Comunicación</h4>
+          <table class="tbl">
+            <tr><th></th><th>Secuencia</th><th>Comunicación</th></tr>
+            <tr><td>Lo que muestra</td><td>Ordenación temporal de mensajes</td><td>Organización estructural de objetos</td></tr>
+            <tr><td>Eje temporal</td><td>Explícito (vertical, de arriba a abajo)</td><td>No hay eje temporal; se usa numeración</td></tr>
+            <tr><td>Orden mensajes</td><td>Visual por posición vertical</td><td>Numeración decimal de Dewey</td></tr>
+            <tr><td>Elementos propios</td><td>Líneas de vida + Focos de control</td><td>Estereotipos de enlace + nº secuencia</td></tr>
+            <tr><td>Relación</td><td colspan="2">Son <b>isomorfos</b> (equivalentes). Se puede convertir uno en el otro.</td></tr>
+          </table>
+          <div class="tip warn"><b>Solo obligatorio en diagrama de secuencia:</b> las líneas de vida. Focos de control, retornos y numeración son opcionales.</div>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#fcd34d">Enlace (Link) en diagramas de comunicación</h4>
+          <ul class="lst">
+            <li>Los enlaces son instancias de asociaciones. Conexiones semánticas entre objetos.</li>
+            <li><em>«association»</em> — enlace de asociación (puede omitirse).</li>
+            <li><em>«self»</em> — el objeto se envía un mensaje a sí mismo (auto-enlace).</li>
+            <li><em>«global»</em> — accesible por tener alcance global.</li>
+            <li><em>«local»</em> — visible por estar declarado localmente.</li>
+            <li><em>«parameter»</em> — accesible por ser un parámetro.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <hr class="div">
+    <div class="grid-2">
+      <div>
+        <div class="block">
+          <h4 style="color:#fcd34d">Marcos de Interacción (UML 2) — Solo Secuencia</h4>
+          <ul class="lst">
+            <li><em>loop</em> — iteración while/for. Mensajes que se repiten.</li>
+            <li><em>alt</em> — alternativas (if/else). Se ejecuta un bloque u otro según condición.</li>
+            <li><em>opt</em> — comportamiento opcional. Equivale a un if simple.</li>
+            <li><em>par</em> — ejecuciones en paralelo.</li>
+            <li><em>ref</em> — referencia a otro diagrama.</li>
+          </ul>
+          <div class="tip ok"><b>Formas válidas de mostrar comportamiento condicional en secuencia:</b> condiciones de guarda entre corchetes, varios diagramas, marcos opt o alt — <b>cualquiera de las anteriores.</b></div>
+          <div class="tip danger"><b>NO válido:</b> asteriscos junto a mensajes opcionales para indicar opcionalidad.</div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#fcd34d">Instancias especiales en Interacción</h4>
+          <ul class="lst">
+            <li><b>Instancia de interfaz:</b> SÍ es admisible. Se interpreta como una instancia de cualquier clase que implemente dicha interfaz.</li>
+            <li><b>Instancia de clase abstracta:</b> SÍ es admisible. Se interpreta como una instancia de alguna de sus clases hijas.</li>
+            <li>Los objetos pueden ser tanto concretos como prototípicos.</li>
+          </ul>
+          <h4 style="color:#fcd34d" style="margin-top:8px">¿Cómo se refleja la creación de instancias?</h4>
+          <ul class="lst">
+            <li><b>En diagrama de interacción:</b> enviando un mensaje de <b>creación</b> desde el primero hasta la segunda clase.</li>
+            <li><b>En diagrama estructural (clases):</b> mediante una <b>dependencia adecuadamente estereotipada</b> (ej: «create»).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 8. OTROS DIAGRAMAS DETALLE -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s8">08 — Otros Diagramas en Detalle</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header t-green"><div class="dot"></div>Diagrama de Objetos</div>
+    <div class="card-body">
+      <p class="desc">Modelan instancias de elementos de los diagramas de clases. Proporcionan una <b>foto estática</b> de los objetos del sistema en un momento concreto del tiempo.</p>
+      <ul class="lst">
+        <li>Muestra objetos, <b>enlaces</b> entre ellos y valores de atributos (estado actual).</li>
+        <li><b>NO hay mensajes</b> en un diagrama de objetos. Son "diagramas de colaboración sin mensajes".</li>
+        <li>Para mostrar el estado: los objetos indican los valores de sus atributos en un compartimento adicional.</li>
+        <li>Puede incluir instancias de clases abstractas (especificación, no ejecución real).</li>
+        <li>Se usan para modelar estructuras de datos.</li>
+      </ul>
+      <div class="tip info"><b>Diferencia objetos vs comunicación:</b> ambos muestran objetos y enlaces, pero los de comunicación también tienen mensajes. Los de objetos vienen a ser diagramas de colaboración sin mensajes.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header t-green"><div class="dot"></div>Diagramas de Paquetes</div>
+    <div class="card-body">
+      <p class="desc">Un <b>paquete</b> es un mecanismo de propósito general para agrupar elementos de modelado semánticamente cercanos que cambian juntos.</p>
+      <ul class="lst">
+        <li>Forman un <b>espacio de nombres</b>: nombres únicos dentro del paquete.</li>
+        <li><b>No se instancian</b> → NO son clasificadores → invisibles en tiempo de ejecución.</li>
+        <li>Cada elemento pertenece a <b>un solo paquete</b>.</li>
+        <li><b>Importación «import»</b>: A importa a B → A puede usar elementos de B como si fuesen propios. A depende de B.</li>
+        <li><b>Exportación</b>: automática cuando los elementos son públicos (+) y otro paquete los importa.</li>
+        <li>Para que A acceda al contenido de B: <b>A importará a B y B exportará estableciendo visibilidades.</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header t-amber"><div class="dot"></div>Diagrama de Componentes</div>
+    <div class="card-body">
+      <p class="desc">Los <b>componentes</b> son partes reemplazables de un sistema que soportan un conjunto de interfaces. Modelan elementos físicos: ejecutables, librerías, archivos...</p>
+      <ul class="lst">
+        <li>Suponen <b>encapsulamiento físico</b> de clases e interfaces.</li>
+        <li>Una misma clase puede implementarse en <b>múltiples componentes</b> (diferencia clave con paquetes, donde cada clase va en uno solo).</li>
+        <li>Para que un componente pueda <b>sustituir a otro</b>: debe dar soporte a las <b>mismas interfaces</b>.</li>
+        <li>Las relaciones entre componentes se representan con flechas discontinuas (dependencias).</li>
+        <li>Pueden tener estereotipos: «executable», «library», «document», «table», «file»...</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header t-amber"><div class="dot"></div>Diagrama de Despliegue</div>
+    <div class="card-body">
+      <p class="desc">Muestra la topología del hardware sobre el que se ejecuta el sistema. Muestra relaciones entre componentes software y hardware durante la ejecución.</p>
+      <ul class="lst">
+        <li>Un <b>nodo</b>: recurso físico dotado habitualmente de capacidad de <b>cómputo y almacenamiento</b>. Hardware sobre el que se despliegan los componentes.</li>
+        <li>Modela la <b>topología</b> del hardware.</li>
+        <li>Ayuda en decisiones de distribución, rendimiento y escalabilidad.</li>
+        <li>Componentes y nodos pertenecen al mundo físico.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header t-red"><div class="dot"></div>Diagrama de Estados</div>
+    <div class="card-body">
+      <p class="desc">Muestra una <b>máquina de estados</b>. Modela el comportamiento de <b>UN SOLO objeto</b> a través de varios casos de uso. Destaca el flujo de control entre estados.</p>
+      <ul class="lst">
+        <li><b>Evento de disparo</b>: evento externo que provoca la transición. <em>Opcional</em>.</li>
+        <li><b>Condición de guarda</b>: condición booleana [condición]. <em>Opcional</em>.</li>
+        <li><b>Acción</b>: operación que se ejecuta al realizar la transición. <em>Opcional</em>.</li>
+        <li><b>Transición sin disparador</b>: ocurre automáticamente sin evento explícito.</li>
+        <li><b>Autotransición</b>: comienza y termina en el mismo estado.</li>
+        <li><b>Evento de tiempo</b>: ocurre después de cierto intervalo (ej: «después(2s)»).</li>
+        <li>Puede haber <b>superestados</b> que agrupan estados similares.</li>
+      </ul>
+      <div class="tip warn"><b>Obligatorio en cada transición:</b> solo el estado de destino. Evento, guarda y acción son todos opcionales.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header t-red"><div class="dot"></div>Diagrama de Actividades</div>
+    <div class="card-body">
+      <p class="desc">Caso especial de diagrama de estados donde la mayoría de transiciones se disparan por la finalización de la actividad. Modela flujos de trabajo, algoritmos y procesos.</p>
+      <ul class="lst">
+        <li><b>Calles / Swimlanes</b>: divisiones que representan un actor, rol o departamento. <b>Establece quién es responsable de cada actividad</b> y también visualiza actividades en paralelo.</li>
+        <li><b>Barra de sincronización (fork/join)</b>: permite dividir o unir flujos paralelos. Para mostrar <b>ejecución concurrente</b>.</li>
+        <li><b>Fork (dividir)</b>: iniciar varias actividades en paralelo.</li>
+        <li><b>Join (unir)</b>: esperar a que todas las actividades paralelas terminen.</li>
+        <li>Fomenta la búsqueda de actividades paralelas.</li>
+      </ul>
+      <div class="tip info"><b>Swimlanes:</b> no solo muestran quién es responsable, también visualizan la realización de actividades en paralelo. Son para ambas cosas.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 9. MECANISMOS DE EXTENSIBILIDAD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s9">09 — Mecanismos de Extensibilidad & Otros Conceptos</div>
+
+<div class="card">
+  <div class="card-header t-pink"><div class="dot"></div>Extensibilidad, Clasificadores, Ingeniería Directa/Inversa</div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div>
+        <div class="block">
+          <h4 style="color:#f9a8d4">Mecanismos de Extensibilidad</h4>
+          <ul class="lst">
+            <li><b>Estereotipo «»</b>: extiende el vocabulario de UML para <b>crear nuevos bloques de construcción</b>. Se aplica a bloques existentes para definir otros con características, semántica y notación propias. Entre «comillas tipográficas».</li>
+            <li><b>Valor etiquetado {}</b>: permite <b>añadir nuevas propiedades</b> a elementos primitivos o estereotipados. Se aplica al elemento, no a sus instancias. Ej: {autor="Juan"}.</li>
+            <li><b>Restricción {}</b>: permite <b>añadir nueva semántica o modificar reglas existentes</b>. Especifica condiciones que deben cumplirse. Ej: {ordered}, {unique}, {readOnly}.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#f9a8d4">Clasificadores</h4>
+          <ul class="lst">
+            <li>Un <b>clasificador</b>: mecanismo que describe características estructurales y de comportamiento. Son elementos que <b>pueden tener instancias</b>.</li>
+            <li>Son clasificadores: <b>clases, interfaces, componentes, nodos, casos de uso, actores.</b></li>
+            <li><b>Los paquetes NO son clasificadores</b>: no se instancian (invisibles en tiempo de ejecución).</li>
+          </ul>
+          <h4 style="color:#f9a8d4" style="margin-top:8px">Clase-Asociación</h4>
+          <ul class="lst">
+            <li>Combina propiedades de clase y asociación.</li>
+            <li>Se usa cuando una asociación necesita atributos propios.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#f9a8d4">Ingeniería Directa, Inversa e Ida y Vuelta</h4>
+          <ul class="lst">
+            <li><b>Ingeniería directa</b>: proceso de pasar los modelos UML a <b>código</b> aplicando reglas de correspondencia. Puede producir pérdida de información.</li>
+            <li><b>Ingeniería inversa</b>: proceso contrario. Del <b>código al modelo</b>. Produce mucha información pero no permite recrear exactamente el modelo original.</li>
+            <li><b>Ingeniería de ida y vuelta</b>: <b>sincronización entre modelo y código</b> soportada por herramientas de desarrollo de software.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#f9a8d4">Paradigma OO vs Clásico</h4>
+          <ul class="lst">
+            <li>OO: diseño centrado en la <b>estructura</b> → facilita la evolución.</li>
+            <li>Clásico/procedimental: centrado en funcionalidad → difícil mantenimiento al crecer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 10. PATRONES GENERAL -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s10">10 — Patrones de Diseño — Conceptos Generales</div>
+
+<div class="card">
+  <div class="card-header t-purple"><div class="dot"></div>Introducción a los Patrones</div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">¿Qué son los patrones?</h4>
+          <p style="font-size:12px;color:#94a3b8;margin-bottom:8px">Son plantillas que muestran la <b>estructura y el comportamiento</b> de una sociedad de clases. Soluciones reutilizables, probadas y eficientes a problemas de diseño que se repiten con frecuencia.</p>
+          <ul class="lst">
+            <li>Fueron <b>descubiertos</b> (no diseñados, no inventados, no refactorizados).</li>
+            <li>Se representan como <b>colaboraciones</b> (aspectos estáticos + dinámicos).</li>
+            <li>Existen patrones de diseño (mecanismos) y patrones de arquitectura (frameworks).</li>
+            <li>Los patrones de arquitectura son <b>paquetes de patrones de diseño</b> (MVC, etc.).</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Ventajas y Limitaciones</h4>
+          <ul class="lst">
+            <li><b>Facilitan</b> la evolución y el mantenimiento de los sistemas.</li>
+            <li>Mejoran la <b>documentación</b>.</li>
+            <li>Hacen los sistemas más fáciles de <b>ampliar y modificar</b>.</li>
+            <li>Ayudan a identificar los objetos necesarios y determinar su granularidad.</li>
+            <li>Habitualmente sirven para <b>desacoplar</b> partes del sistema.</li>
+            <li>Fomentan la <b>programación para interfaces</b>.</li>
+          </ul>
+          <div class="tip danger"><b>FALSO en examen:</b> "Reducen significativamente la complejidad del sistema" — los patrones pueden AUMENTAR la complejidad del diseño.</div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#c4b5fd">Mecanismos de Reutilización</h4>
+          <ul class="lst">
+            <li><b>Herencia</b> (caja blanca): se define en tiempo de <b>compilación</b>. Rompe la encapsulación. Más rígida. Clase hija obtiene atributos y métodos del padre.</li>
+            <li><b>Composición/Delegación</b> (caja negra): en tiempo de <b>ejecución</b>. No rompe encapsulación. Más flexible. Acceso a través de interfaces.</li>
+            <li><b>Delegación</b>: modo de asociación que suple a la herencia. Un objeto receptor delega en su ayudante. Facilita combinación de comportamientos en tiempo de ejecución.</li>
+            <li>Un buen diseño <b>equilibra herencia y asociación</b>.</li>
+          </ul>
+        </div>
+        <div class="block" style="margin-top:10px">
+          <h4 style="color:#c4b5fd">Clasificación GoF</h4>
+          <table class="tbl">
+            <tr><th>Por propósito</th><th>Descripción</th></tr>
+            <tr><td style="color:#c4b5fd">Creación</td><td>Cómo se crean objetos</td></tr>
+            <tr><td style="color:#67e8f9">Estructurales</td><td>Cómo se organizan y combinan</td></tr>
+            <tr><td style="color:#6ee7b7">Comportamiento</td><td>Cómo interactúan y comunican</td></tr>
+          </table>
+          <div class="tip purple"><b>MVC usa:</b> Composite + Strategy + Observer. Modelo y vistas están <b>desacoplados</b>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tip ok" style="margin-top:10px"><b>Patrones de delegación:</b> Proxy, Strategy, State, Decorator, Composite, Adapter (objeto). <b>DAO NO es un patrón de delegación GoF.</b> Template Method tampoco (usa herencia).</div>
+    <div class="tip info" style="margin-top:6px"><b>¿Se pueden mezclar patrones?</b> SÍ — de hecho, los mejores diseños suelen integrar varios patrones que se superponen para lograr mayor extensibilidad.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 11. PATRONES CREACIÓN -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s11">11 — Patrones de Creación</div>
+
+<div class="card">
+  <div class="card-header t-cyan"><div class="dot"></div>Abstract Factory & Factory Method</div>
+  <div class="card-body">
+    <div class="grid-2">
+      <div class="pcard crea">
+        <div class="pname">Abstract Factory — Fábrica Abstracta</div>
+        <span class="ptag crea">Creación · Objeto</span>
+        <p>Aporta una <b>interfaz para crear familias de objetos compatibles entre sí</b>, ocultando las clases concretas. Cada fábrica concreta produce objetos de una única familia.</p>
+        <p style="margin-top:6px"><b>Cuándo usar:</b> configurar un sistema escogiendo una sola familia de productos entre varias; cuando cada familia está diseñada para uso conjunto; para proporcionar bibliotecas de productos de los que solo se revelan sus interfaces.</p>
+        <p style="margin-top:6px"><b>Estructura:</b> FábricaAbstracta → FábricaConcreta1, FábricaConcreta2. <em>1 fábrica por familia, 1 operación por producto.</em></p>
+        <p style="margin-top:6px"><b>En tiempo de ejecución:</b> se hace uso de los productos de <em>una sola familia</em> a la vez.</p>
+        <p style="margin-top:6px"><b>Nueva familia:</b> se necesita una nueva fábrica concreta + las correspondientes implementaciones de todos los productos.</p>
+        <p style="margin-top:6px"><b>Nuevo tipo de producto:</b> hay que modificar TODAS las fábricas — es el principal inconveniente.</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> facilidad de cambio de familias, consistencia entre productos de la misma familia. Desacopla clientes de productos concretos.</p>
+      </div>
+      <div class="pcard crea">
+        <div class="pname">Factory Method — Método de Fabricación</div>
+        <span class="ptag crea">Creación · Clase</span>
+        <p>Define una <b>interfaz para crear objetos cediendo a las subclases la decisión</b> sobre qué clase instanciar. Permite que una clase deje en manos de sus subclases la creación de productos.</p>
+        <p style="margin-top:6px"><b>Cuándo usar:</b> cuando una clase no puede prever la clase de objetos que debe crear; cuando se quiere que las subclases especifiquen los objetos que crean.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Producto (interfaz), ProductoConcreto, Creador (declara método de fabricación), CreadorConcreto (redefine el método).</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> los clientes solo tratan con la interfaz Producto. Dota a subclases de un enganche para versión extendida del objeto. Puede conectar jerarquías paralelas.</p>
+        <div class="pdiff"><b>Diferencia clave con Abstract Factory:</b> Factory Method usa <b>herencia</b> para crear; Abstract Factory usa un <b>objeto fábrica</b> (composición/delegación). Factory Method = más adaptable con menos complejidad; Abstract Factory = más flexible y complejo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 12. PATRONES ESTRUCTURALES -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s12">12 — Patrones Estructurales</div>
+
+<div class="card">
+  <div class="card-header t-amber"><div class="dot"></div>Adapter, Bridge, Composite, Decorator, Proxy, Facade</div>
+  <div class="card-body">
+    <div class="pcards">
+      <div class="pcard estruct">
+        <div class="pname">Adapter — Adaptador</div>
+        <span class="ptag estruct">Estructural · Clase+Objeto</span>
+        <p><b>Definición:</b> Convierte la interfaz de una clase en otra que es la que realmente esperan sus clientes. Permite que clases con <b>interfaces incompatibles</b> puedan cooperar sin modificar sus implementaciones originales.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> se quiere usar una clase existente cuya interfaz no concuerda; se quiere crear una clase reutilizable que coopere con clases no previstas originalmente.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Objetivo (interfaz esperada), Cliente (usa Objetivo), Adaptado (interfaz incompatible), Adaptador (adapta Adaptado a Objetivo).</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> permite que un Adaptador funcione con muchos Adaptados y añadirles funcionalidad.</p>
+        <div class="pdiff"><b>Adapter vs Proxy:</b> Adapter cambia la interfaz; Proxy mantiene la misma. <b>Adapter vs Decorator:</b> Adapter cambia interfaz; Decorator mantiene interfaz pero añade responsabilidades. <b>Adapter vs Bridge:</b> Adapter resuelve incompatibilidades existentes (después del diseño); Bridge desacopla desde el inicio del diseño.</div>
+      </div>
+      <div class="pcard estruct">
+        <div class="pname">Bridge — Puente</div>
+        <span class="ptag estruct">Estructural · Objeto</span>
+        <p><b>Definición:</b> Separa una abstracción de su implementación de modo que ambas puedan variar de forma <b>independiente</b>. Se usa cuando el uso de herencia resulta poco flexible.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> evitar vínculo permanente entre abstracción e implementación; necesidad de extender ambas mediante herencia; impedir que cambios en la implementación afecten a clientes; compartir implementación entre varios objetos.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Abstracción, AbstracciónRefinada, Implementador, ImplementadorConcreto.</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> desacopla interfaz e implementación. Permite configurar la implementación en tiempo de ejecución.</p>
+        <div class="pdiff"><b>Bridge se usa en fase de diseño</b> para diseñar pensando en la variabilidad. <b>Adapter se usa después</b> cuando ya existe una interfaz incompatible.</div>
+      </div>
+      <div class="pcard estruct">
+        <div class="pname">Composite</div>
+        <span class="ptag estruct">Estructural · Objeto</span>
+        <p><b>Definición:</b> Organiza objetos en estructuras jerárquicas de tipo árbol (parte-todo). Permite <b>tratar uniformemente objetos individuales y sus composiciones</b>.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> representar jerarquías parte-todo; ignorar diferencias entre objetos simples y grupos al interactuar con ellos.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Componente (interfaz común), Hoja (objeto primitivo), Compuesto (tiene hijos, delega operaciones), Cliente (usa interfaz Componente).</p>
+        <p style="margin-top:6px"><b>Niveles en ejecución:</b> <em>ilimitados</em> (recursivo).</p>
+        <p style="margin-top:6px"><b>Nueva hoja:</b> simplemente se integra como hoja. No hay que modificar el grupo.</p>
+        <p style="margin-top:6px"><b>Límite de tipos de hoja en el grupo:</b> de <em>ninguna manera</em> — no limita.</p>
+        <p style="margin-top:6px"><b>Inconveniente:</b> diseño general dificulta restringir los componentes de un grupo.</p>
+      </div>
+      <div class="pcard estruct">
+        <div class="pname">Decorator — Decorador</div>
+        <span class="ptag estruct">Estructural · Objeto</span>
+        <p><b>Definición:</b> Permite asignar o retirar <b>responsabilidades adicionales a un objeto particular de forma dinámica</b>, sin modificar su clase original. Envuelve objetos dentro de otros que añaden comportamiento.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> responsabilidades dinámicas y transparentes a objetos individuales; cuando no es viable extender con herencia; evitar jerarquías excesivamente complejas.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Componente (interfaz común), ComponenteConcreto (objeto base), Decorador (referencia a Componente, misma interfaz), DecoradoresConcretos (añaden funcionalidad).</p>
+        <p style="margin-top:6px"><b>Nueva responsabilidad:</b> se incorpora un <em>nuevo decorador concreto</em>.</p>
+        <p style="margin-top:6px"><b>Para operación ajena:</b> el decorador concreto ofrece <em>ninguna</em> implementación propia — simplemente propaga al siguiente en la cadena.</p>
+        <p style="margin-top:6px"><b>Límite de decoradores en la cadena:</b> de <em>ninguna manera</em> — no limita.</p>
+        <div class="pdiff"><b>Composite vs Decorator:</b> Composite = jerarquías completas, uniformidad de acceso. Decorator = añadir responsabilidades a objetos individuales dinámicamente. Son complementarios. <b>Decorator vs Proxy:</b> misma estructura pero propósito distinto. Decorator añade; Proxy controla acceso.</div>
+      </div>
+      <div class="pcard estruct">
+        <div class="pname">Proxy — Apoderado</div>
+        <span class="ptag estruct">Estructural · Objeto</span>
+        <p><b>Definición:</b> Proporciona un <b>sustituto o representante de otro objeto</b> para controlar el acceso a este. Implementa la misma interfaz que el objeto representado.</p>
+        <p style="margin-top:6px"><b>Tipos GoF:</b></p>
+        <p>• <b>Remoto</b>: representa localmente un objeto en otro espacio de direcciones.</p>
+        <p>• <b>Virtual</b>: crea objetos de alto coste solo cuando son necesarios (lazy).</p>
+        <p>• <b>Protección</b>: controla el acceso verificando permisos.</p>
+        <p>• <b>Referencia inteligente</b>: añade operaciones extra (contadores, gestión memoria).</p>
+        <p style="margin-top:4px"><span style="color:#f87171;font-family:var(--mono);font-size:11px">NO existe "Proxy Inverso" en GoF.</span></p>
+        <p style="margin-top:6px"><b>¿Siempre propaga al representado?</b> <em>Depende del tipo de proxy y del origen y naturaleza de la petición</em>.</p>
+        <div class="pdiff"><b>Proxy vs Adapter:</b> Proxy mantiene la misma interfaz; Adapter proporciona una diferente. <b>Proxy vs Decorator:</b> misma estructura, distinto propósito. Proxy controla acceso; Decorator añade responsabilidades.</div>
+      </div>
+      <div class="pcard estruct">
+        <div class="pname">Facade — Fachada</div>
+        <span class="ptag estruct">Estructural · Objeto</span>
+        <p><b>Definición:</b> Proporciona una <b>interfaz simplificada</b> a un subsistema complejo.</p>
+        <p style="margin-top:6px">Reduce las dependencias externas con el subsistema. Los clientes se comunican con el subsistema a través de la fachada.</p>
+        <p style="margin-top:6px">No impide que los clientes usen las clases del subsistema directamente si lo necesitan.</p>
+      </div>
+    </div>
+    <div class="tip danger" style="margin-top:12px"><b>Patrones que en tiempo de ejecución interponen objetos:</b> Adapter, Decorator, Proxy. <b>State NO interpone objetos</b> — el contexto delega en el estado, no hay objeto intermediario entre cliente y contexto.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 13. PATRONES COMPORTAMIENTO -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s13">13 — Patrones de Comportamiento</div>
+
+<div class="card">
+  <div class="card-header t-green"><div class="dot"></div>Observer, State, Strategy, Template Method</div>
+  <div class="card-body">
+    <div class="pcards">
+      <div class="pcard comp">
+        <div class="pname">Observer — Observador</div>
+        <span class="ptag comp">Comportamiento · Objeto</span>
+        <p><b>Definición:</b> Establece una dependencia <b>uno-a-muchos</b> entre objetos. Cuando el sujeto cambia de estado, todos sus observadores son <b>notificados automáticamente</b>.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> un cambio en un objeto implica modificar otros (sin saber cuántos ni quiénes); un objeto debe notificar sin suposiciones sobre los receptores.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Sujeto (colección de observadores, métodos suscribir/quitar/notificar), Observador (interfaz con actualizar()), SujetoConcreto (almacena estado, notifica cambios), ObservadorConcreto (mantiene referencia al sujeto, sincroniza estado).</p>
+        <p style="margin-top:6px"><b>¿Quién dispara la notificación?</b> Lo propio es el <em>sujeto concreto</em>.</p>
+        <p style="margin-top:6px"><b>Si el observador debe observar varios sujetos:</b> multiplicidad * en el extremo navegable de la asociación que va desde <em>observador concreto hasta sujeto concreto</em>.</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> desacopla sujeto y suscriptores (acoplamiento mínimo). Comunicación por difusión.</p>
+        <p style="margin-top:6px"><b>Inconveniente:</b> actualizaciones en cascada difíciles de controlar; actualización simple sin detallar qué ha cambiado.</p>
+        <div class="pdiff"><b>Columna vertebral de MVC</b> junto con Composite y Strategy.</div>
+      </div>
+      <div class="pcard comp">
+        <div class="pname">State — Estado</div>
+        <span class="ptag comp">Comportamiento · Objeto</span>
+        <p><b>Definición:</b> Permite que un objeto <b>modifique su comportamiento cuando cambia su estado interno</b>. El objeto parece cambiar de clase. El contexto delega comportamiento variable en el objeto estado actual.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> el comportamiento de un objeto depende de su estado y puede cambiar dinámicamente; métodos con estructuras condicionales complejas.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Contexto (mantiene referencia al estado actual, interfaz para clientes), Estado (interfaz abstracta), EstadosConcretos (implementan comportamiento según estado).</p>
+        <p style="margin-top:6px"><b>Contexto = parte fija. Estado = parte variable.</b></p>
+        <p style="margin-top:6px"><b>¿Quién define las transiciones?</b> Es habitual que se encarguen los <em>estados concretos</em>. Aunque también puede hacerlo el contexto si los criterios son simples.</p>
+        <p style="margin-top:6px"><b>¿Se pueden compartir estados entre contextos?</b> Sí, sobre todo si esos objetos carecen de "estado" (no tienen atributos propios).</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> elimina condicionales complejos. Añadir nuevos estados es fácil. Transiciones explícitas.</p>
+        <div class="pdiff"><b>State NO interpone objetos</b> entre cliente y contexto (a diferencia de Proxy, Decorator, Adapter). El contexto simplemente delega en su estado.</div>
+      </div>
+      <div class="pcard comp">
+        <div class="pname">Strategy — Estrategia</div>
+        <span class="ptag comp">Comportamiento · Objeto</span>
+        <p><b>Definición:</b> Define una <b>familia de algoritmos, los encapsula en objetos</b> y los hace intercambiables. El contexto delega la ejecución del algoritmo en la estrategia activa.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> clases relacionadas que solo difieren en su comportamiento; distintas variantes de un mismo algoritmo; algoritmo usa datos que los clientes no necesitan conocer; eliminar condicionales complejos.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> Estrategia (interfaz común), EstrategiasConcretas (distintos algoritmos), Contexto (mantiene referencia a estrategia, delega en ella).</p>
+        <p style="margin-top:6px"><b>¿Puede el contexto pasarse a sí mismo?</b> Sí, aunque <em>es mejor transmitir exactamente los datos que el algoritmo necesita</em>.</p>
+        <p style="margin-top:6px"><b>Si no todos los algoritmos necesitan la misma info:</b> habrá mayor acoplamiento entre contexto y estrategias / algunos algoritmos pueden recibir información superflua.</p>
+        <p style="margin-top:6px"><b>Ventaja:</b> algoritmos intercambiables. Elimina condicionales. Permite variar comportamiento en tiempo de ejecución.</p>
+        <div class="pdiff"><b>Strategy vs Template Method:</b> Strategy usa composición; Template Method usa herencia. Strategy = delegación; Template Method = no es delegación (es herencia). <b>Strategy es ejemplo de delegación.</b></div>
+      </div>
+      <div class="pcard comp">
+        <div class="pname">Template Method — Método Plantilla</div>
+        <span class="ptag comp">Comportamiento · Clase</span>
+        <p><b>Definición:</b> Define el <b>esqueleto de un algoritmo en la clase base</b>, dejando algunos pasos para ser implementados o redefinidos por las subclases. Permite redefinir ciertos pasos sin cambiar la estructura.</p>
+        <p style="margin-top:6px"><b>Cuándo:</b> partes fijas del algoritmo + partes variables; evitar duplicación de código; controlar la extensión de subclases.</p>
+        <p style="margin-top:6px"><b>Participantes:</b> ClaseAbstracta (define métodoPlantilla + operaciones primitivas abstractas + operaciones de enganche), ClaseConcretas (implementan operaciones primitivas).</p>
+        <p style="margin-top:6px"><b>Operaciones de enganche:</b> métodos vacíos en el padre que las subclases pueden redefinir opcionalmente.</p>
+        <p style="margin-top:6px"><b>Inversión de control:</b> el padre llama a los hijos, no al revés.</p>
+        <p style="margin-top:6px"><b>Usa herencia</b> → es un patrón de clase, NO de objeto.</p>
+        <div class="pdiff"><b>Template Method NO es delegación</b> (usa herencia, no composición). Strategy SÍ es delegación.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 14. TRAMPAS Y RESUMEN TEST -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section-title" id="s14">14 — Trampas Frecuentes en Test</div>
+
+<div class="card">
+  <div class="card-header t-red"><div class="dot"></div>⚠ Respuestas que engañan — Memoriza estas</div>
+  <div class="card-body">
+    <div class="grid-3">
+      <div>
+        <div class="block">
+          <h4 style="color:#fca5a5">Relaciones</h4>
+          <ul class="lst">
+            <li>Relación <b>entre iguales</b> = solo la <b>asociación</b>. Dep., Gen. y Realiz. NO son entre iguales.</li>
+            <li>La más débil = <b>dependencia</b>.</li>
+            <li>Dependencia puede indicar: instanciación, parámetro, retorno. <b>NO indica sustitución de instancias</b>.</li>
+            <li>Composición todo = exactamente <b>1</b>. Agregación todo = <b>cualquiera</b>.</li>
+            <li>Composición partes = <b>NO se comparten</b>. Agregación partes = <b>SÍ pueden compartirse</b>.</li>
+            <li>¿Navegabilidad en composición/agregación? <b>SÍ</b> — son asociaciones.</li>
+            <li>Diferencia agregación-composición: en composición las partes <b>no pueden compartirse</b> (lo que diferencia) / la vida de las partes está ligada al todo.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#fca5a5">Clases, Interfaces y Diagramas</h4>
+          <ul class="lst">
+            <li>Paquete = NO clasificador, NO instanciable.</li>
+            <li>Alcance de clasificador = <b>subrayado</b>. No se llama "estático" en UML aunque coincida.</li>
+            <li>UML: herencia <b>múltiple</b> SÍ. Java: herencia múltiple NO.</li>
+            <li>Interfaz NO puede generalizar a una <b>clase</b> (sí a otra interfaz).</li>
+            <li>Interfaz: NO atributos, NO métodos, SÍ operaciones.</li>
+            <li>Realización CU → <b>Colaboración</b> (no clase, no interfaz).</li>
+            <li>Pre/postcondiciones CU: <b>no hay notación gráfica específica</b>.</li>
+            <li>Diagrama de clases NO sirve para <b>flujo de trabajo (workflow)</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h4 style="color:#fca5a5">Patrones</h4>
+          <ul class="lst">
+            <li>Patrones = <b>descubiertos</b>. No diseñados, no inventados.</li>
+            <li>Patrones <b>NO reducen la complejidad</b>. Pueden aumentarla.</li>
+            <li>Proxy "inverso" = <b>NO existe</b> en GoF.</li>
+            <li>State <b>NO interpone objetos</b> (Adapter, Decorator, Proxy SÍ).</li>
+            <li>DAO = <b>NO es delegación</b> GoF.</li>
+            <li>Template Method = <b>NO es delegación</b> (herencia).</li>
+            <li>Strategy SÍ es delegación.</li>
+            <li>MVC = <b>Composite + Strategy + Observer</b>.</li>
+            <li>Nueva familia en Abstract Factory → nueva fábrica concreta + todas las implementaciones.</li>
+            <li>Decorator para operación ajena → <b>ninguna implementación</b>.</li>
+            <li>Composite niveles en ejecución → <b>ilimitados</b>.</li>
+            <li>Composite/Decorator límite de tipos → <b>ninguno</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="keybox" style="margin-top:12px">
+      <b>📌 REGLAS DE ORO PARA TEST MÚLTIPLE</b><br><br>
+      • "Todas las anteriores" suele ser correcta cuando se pregunta por responsabilidades de una clase (CRC + atributos + operaciones + relaciones + diagramas de interacción).<br>
+      • "Todas las anteriores" suele ser correcta al preguntar formas de mostrar comportamiento condicional en secuencia (guardas + marcos + varios diagramas).<br>
+      • Cuando preguntan qué relación es "a dos bandas con contrato" → <b>Realización</b> (no dependencia, no generalización).<br>
+      • Cuando preguntan cuál es la relación "más débil" → siempre <b>Dependencia</b>.<br>
+      • Cuando preguntan por la relación "entre iguales" → siempre <b>Asociación</b>.<br>
+      • "¿Cuándo se asocia un actor a un CU?" → cuando obtiene <b>algún beneficio</b> (no solo si lo inicia ni si recibe info).
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">UML & Patrones de Diseño · Repaso Completo Examen · Todo el contenido del temario</div>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+C:/Users/Propietario/CLionProjects/GPTexercicio1/cmake-build-debug/CMakeFiles/GPTexercicio1.dir
+C:/Users/Propietario/CLionProjects/GPTexercicio1/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/Propietario/CLionProjects/GPTexercicio1/cmake-build-debug/CMakeFiles/rebuild_cache.dir

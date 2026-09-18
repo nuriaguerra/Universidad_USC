@@ -1,0 +1,32 @@
+# Practica 2 parte 2
+#
+.data
+s1: .space 5
+s2: .ascii "Hola"
+
+.text
+.globl main
+main:
+	la $a0, s1
+	la $a1, s2
+	lb $t0, 3($a1)    #imos a s2, movemos a rexistro
+	sb $t0, 0($a0) #collemos o contido do rexitstro e moveolo a s1
+                              #repetimos byte a byte ata o fianl de Hola e engadir o caracter final
+
+	lb $t0, 2($a1)
+	sb $t0, 1($a0)
+
+	lb $t0, 1($a1)
+	sb $t0, 2($a0)
+
+	lb $t0, 0($a1)
+	sb $t0, 3($a0)
+
+	add $t0, $zero, $zero #aqui engadimos o caracter final
+	sb $t0, 4($a0)
+
+	addi $v0, $zero, 4
+	syscall
+
+	addi $v0, $0, 10
+	syscall

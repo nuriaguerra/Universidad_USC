@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Grua/Grua.vcxproj" Id="88c7ab49-f6b6-4cbb-8d05-61d65b5f6437" />
+</Solution>

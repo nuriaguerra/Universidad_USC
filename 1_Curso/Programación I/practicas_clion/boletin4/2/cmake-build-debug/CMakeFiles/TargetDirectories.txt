@@ -1,0 +1,3 @@
+C:/Users/lucas/CLionProjects/tema4/boletin4/2/cmake-build-debug/CMakeFiles/2.dir
+C:/Users/lucas/CLionProjects/tema4/boletin4/2/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/lucas/CLionProjects/tema4/boletin4/2/cmake-build-debug/CMakeFiles/rebuild_cache.dir
